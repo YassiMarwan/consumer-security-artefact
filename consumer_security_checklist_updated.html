@@ -1,0 +1,67 @@
+
+<html>
+<head>
+<title>Consumer Security Checklist</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 40px; background-color: #f7f7f7; }
+h1 { color: #003366; }
+h2 { color: #005599; }
+.container { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 0 10px #cccccc; }
+.checklist-item { margin: 15px 0; font-size: 18px; }
+input[type=checkbox] { transform: scale(1.4); margin-right: 10px; }
+button {
+  margin-top: 20px; padding: 12px 20px; 
+  background-color: #003366; color: white; 
+  border: none; border-radius: 6px; 
+  font-size: 18px; cursor: pointer;
+}
+#result { margin-top: 25px; font-size: 20px; color: #003366; font-weight: bold; }
+</style>
+
+<script>
+function calculateScore() {
+    var checks = document.querySelectorAll('input[type=checkbox]');
+    var score = 0;
+    checks.forEach(c => { if (c.checked) score++; });
+
+    var resultText = "";
+
+    if (score == 8) {
+        resultText = "Excellent security habits. Your digital banking practices are very strong.";
+    } else if (score >= 5) {
+        resultText = "Good security, but there is room for improvement. Review the unchecked items.";
+    } else if (score >= 3) {
+        resultText = "Your security practices are moderate. Strengthening a few areas is recommended.";
+    } else {
+        resultText = "Low security awareness. Immediate improvement is recommended to protect your digital banking.";
+    }
+
+    document.getElementById("result").innerHTML = "Your Score: " + score + "/8<br>" + resultText;
+}
+</script>
+
+</head>
+
+<body>
+<div class="container">
+<h1>Digital Banking Consumer Security Checklist</h1>
+<p>This interactive checklist helps users evaluate their personal security practices when using digital banking services.</p>
+
+<h2>How Secure Are You?</h2>
+
+<div class="checklist-item"><input type="checkbox"> I use biometric login (Face ID / fingerprint).</div>
+<div class="checklist-item"><input type="checkbox"> My banking app is updated regularly.</div>
+<div class="checklist-item"><input type="checkbox"> I verify the payee name before sending money.</div>
+<div class="checklist-item"><input type="checkbox"> I avoid clicking suspicious email or SMS links.</div>
+<div class="checklist-item"><input type="checkbox"> I use strong and unique passwords.</div>
+<div class="checklist-item"><input type="checkbox"> I use verified digital identity tools when available.</div>
+<div class="checklist-item"><input type="checkbox"> My phone has a screen lock and security enabled.</div>
+<div class="checklist-item"><input type="checkbox"> I monitor my bank account regularly for unusual activity.</div>
+
+<button onclick="calculateScore()">Submit</button>
+
+<div id="result"></div>
+
+</div>
+</body>
+</html>
